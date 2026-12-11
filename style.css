@@ -1,0 +1,238 @@
+*{
+box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fdf8f2;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* الشريط العلوي */
+header {
+    background-color: #5c2c16;
+    padding: 20px 40px;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color:#fff;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #24d9ca;
+}
+
+/* المحتوى الرئيسي */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: #fff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+
+h1, h2 {
+    color: #5c2c16;
+    margin-bottom: 15px;
+}
+
+/* واجهة الترحيب */
+.hero {
+    text-align: center;
+    background-color: #fff3e0;
+    border: 2px solid #f3c677;
+     padding: 10px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    background-color: #d97724;
+    color: #fff;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    
+}
+
+/* بطاقات الأطباق */
+.dishes-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dish-card {
+    flex: 1;
+    min-width: 250px;
+    background: #fdf8f2;
+    padding: 15px;
+    border-radius: 8px;
+    border-right: 4px solid #d97724;
+}
+
+/* جدول الأسعار */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: right;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    text-align: center;
+    font-size: 20px;
+}
+
+th {
+    text-align: center;
+    background-color: #5c2c16;
+    color: #fff;
+
+}
+
+/* نموذج التواصل */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input, textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    background-color: #5c2c16;
+    color: #fff;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d97724;
+}
+
+/* التذييل */
+footer {
+    text-align: center;
+    background-color:#5c2c16;
+    color: #fff;
+    padding: 15px;
+    margin-top: 40px;
+}
+.sa{
+    display: flex;
+    justify-content:center;
+    padding: 30px;
+    color:#fff;
+    background-color: #5c2c16;
+    box-sizing: 20px;
+    margin-top: 110px;
+
+}
+img{
+    display: flex;
+    padding: 10px 0px;
+    margin-top: 5px;
+    width: 100%;
+    height: 400px;
+    border-radius:20px;
+    box-shadow: 2px 10px 10px rosybrown;
+    object-fit: cover;
+    display: block;
+    overflow: hidden;
+}
+.lo{
+    display: flex;
+    justify-content:center;
+    font-size: 20px;
+    color: #fff;
+     
+
+
+}
+.w{
+
+    color:#5c2c16;
+    font-size: 20px;
+    text-align: center;
+
+}
+.m{
+    display: flex;
+    justify-content: center;
+    margin-right: 430px;
+    margin-bottom: 20px;
+    width: 100px;
+    height: 140px;
+    border-radius:10px;
+    box-shadow: 2px 10px 10px rosybrown;
+    text-align: center;
+
+}
+.f{
+
+    padding-right: 15px;
+}
+.z{
+
+    width: 150px;
+    height: 150px;
+
+
+}
+.p{
+
+    text-align: center;
+    margin-bottom: 10px;
+
+}
+.t{
+
+width: 190px;
+height: 180px;
+margin-right: 35px;
+
+
+margin-top: 10px;
+border-radius: 50%;
+}
