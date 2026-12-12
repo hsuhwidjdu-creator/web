@@ -83,8 +83,13 @@ h1, h2 {
     border-radius: 6px;
     
 }
+.btn:hover{
+    background-color:#5c2c16;
+    
 
-/* بطاقات الأطباق */
+
+
+}
 .dishes-container {
     display: flex;
     gap: 20px;
@@ -235,4 +240,15 @@ margin-right: 35px;
 
 margin-top: 10px;
 border-radius: 50%;
+}
+.met{
+
+    text-align: right;
+    
+}
+.ham{
+
+    font-weight: bold; 
+     font-size: 18px;
+     margin-left: 295px;
 }

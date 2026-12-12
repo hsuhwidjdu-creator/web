@@ -35,6 +35,7 @@
         <section class="menu-prices">
             <h2 class="p">قائمة الأسعار وأوقات الدوام</h2>
             <P class="w"><strong>نعمل من 12 ظهراً حتى 12 مساءً</strong>
+                <p class="ham" id="status" style="font-weight: bold; font-size: 18px;" ></p>
             <table border="3">
                 <thead>
                     <tr>
@@ -73,6 +74,19 @@
     <footer>
         <p>جميع الحقوق محفوظة لمطعم مندي الخيمة &copy; 2026</p>
     </footer>
+    <script>
+    const statusElement = document.getElementById("status");
+    const currentHour = new Date().getHours(); 
+
+    
+    if (currentHour >= 12 && currentHour < 24) {
+        statusElement.textContent = "🟢 المطعم مفتوح الآن - نستقبل طلباتكم";
+        statusElement.style.color = "green";
+    } else {
+        statusElement.textContent = "🔴 المطعم مغلق حالياً - نفتح الساعة 12 ظهراً";
+        statusElement.style.color = "red";
+    }
+</script>
  
 </body>
 </html>
