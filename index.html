@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مطعم مندي الخيمة | الرئيسية</title>
     <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
 
@@ -21,53 +22,118 @@
 
     <main>
         <section class="hero">
-            
-        <img src="https://scontent.fnjf4-3.fna.fbcdn.net/v/t39.30808-6/475166804_122100874964748624_4673072277496965938_n.jpg?stp=dst-jpg_tt6&cstp=mx224x224&ctp=s224x224&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeFRZnHaVv0k068FjMcDmf_uo-aBHOQ5mPej5oEc5DmY9xd72lHh7_AeqoczLLkms6m70AfnjZbHAkxttrhOwMOf&_nc_ohc=nqbsCn3cFEMQ7kNvwHKZGW4&_nc_oc=AdrmBKt70xtaBEVzCGPoJlDX9tlBhejqcnd1jcXVaVGkmE_YzI50CMNg4e54xxH2794&_nc_zt=23&_nc_ht=scontent.fnjf4-3.fna&_nc_gid=DlCFpA57Pq555wmUKHJPhw&_nc_ss=7b3a8&oh=00_AQX7vykfU9sINRzOeQ93chscWQreqqfeS6tCrUCEKP8HMg&oe=6B21A1A3" alt="الاتصال ضعيف" class="m">
+            <img src="https://scontent.fnjf4-3.fna.fbcdn.net/v/t39.30808-6/475166804_122100874964748624_4673072277496965938_n.jpg?stp=dst-jpg_tt6&cstp=mx224x224&ctp=s224x224&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeFRZnHaVv0k068FjMcDmf_uo-aBHOQ5mPej5oEc5DmY9xd72lHh7_AeqoczLLkms6m70AfnjZbHAkxttrhOwMOf&_nc_ohc=nqbsCn3cFEMQ7kNvwHKZGW4&_nc_oc=AdrmBKt70xtaBEVzCGPoJlDX9tlBhejqcnd1jcXVaVGkmE_YzI50CMNg4e54xxH2794&_nc_zt=23&_nc_ht=scontent.fnjf4-3.fna&_nc_gid=DlCFpA57Pq555wmUKHJPhw&_nc_ss=7b3a8&oh=00_AQX7vykfU9sINRzOeQ93chscWQreqqfeS6tCrUCEKP8HMg&oe=6B21A1A3" alt="شعار مطعم مندي الخيمة" class="m">
             <h1 id="hhh"></h1>
-            <p >نقدم لكم أشهى أطباق المندي الأصيل المحضّر على الحطب بأجود أنواع اللحوم والدجاج.</p>
+            <p>نقدم لكم أشهى أطباق المندي الأصيل المحضّر على الحطب بأجود أنواع اللحوم والدجاج.</p>
             <a href="contact.html" class="btn">اطلب الآن أو احجز طاولتك</a>
         </section>
 
         <section class="featured-dishes">
             <h2>أشهر أطباقنا</h2>
             <div class="dishes-container">
-                <div class="dish-card">
+                
+                <!-- الطبق الأول -->
+                <div class="dish-card" data-price="15000">
                     <h3>مندي لحم</h3>
-                    <p>لحم غنم طازج مطهو ببطء في حفرة المندي مع أرز البسمتي المبهر.<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEPnahJ9jRhuvT4fZYcGThMXwFdxV8po8Wk-fEieoA_A&s=10" alt="الاتصال ضعيف"class="t"></p>
+                    <p>لحم غنم طازج مطهو ببطء في حفرة المندي مع أرز البسمتي المبهر.</p>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEPnahJ9jRhuvT4fZYcGThMXwFdxV8po8Wk-fEieoA_A&s=10" alt="طبق مندي لحم" class="t">
+                    
+                    <div class="dish-pricing">
+                        <div class="price-label">السعر: 15,000 د.ع</div>
+                        <div class="quantity-box"><button type="button" class="qty-btn" onclick="updateDishQty(this, -1)" aria-label="إنقاص عدد مندي لحم">-</button>
+                            <span class="qty-count">0</span>
+                            <button type="button" class="qty-btn" onclick="updateDishQty(this, 1)" aria-label="زيادة عدد مندي لحم">+</button>
+                        </div>
+                        <div class="dish-subtotal">المجموع: <span>0</span> د.ع</div>
+                    </div>
                 </div>
             
-                <div class="dish-card">
+                <!-- الطبق الثاني -->
+                <div class="dish-card" data-price="10000">
                     <h3>مندي دجاج</h3>
-                    <p>دجاج متبل بالخلطة السرية ومحمر مع الأرز المدخن والمكسرات.<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnu2H0TiDc3rqfUTQsBeDvw4_zVf5lrC0eo9p0O5k53g&s=10" alt="الاتصال ضعيف"class="t"></p>
+                    <p>دجاج متبل بالخلطة السرية ومحمر مع الأرز المدخن والمكسرات.</p>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnu2H0TiDc3rqfUTQsBeDvw4_zVf5lrC0eo9p0O5k53g&s=10" alt="طبق مندي دجاج" class="t">
+                    
+                    <div class="dish-pricing">
+                        <div class="price-label">السعر: 10,000 د.ع</div>
+                        <div class="quantity-box">
+                            <button type="button" class="qty-btn" onclick="updateDishQty(this, -1)" aria-label="إنقاص عدد مندي دجاج">-</button>
+                            <span class="qty-count">0</span>
+                            <button type="button" class="qty-btn" onclick="updateDishQty(this, 1)" aria-label="زيادة عدد مندي دجاج">+</button>
+                        </div>
+                        <div class="dish-subtotal">المجموع: <span>0</span> د.ع</div>
+                    </div>
                 </div>
-                <div class="dish-card">
+
+                <!-- الطبق الثالث -->
+                <div class="dish-card" data-price="18000">
                     <h3>حنيذ لحم</h3>
-                    <p>قطع لحم طرية مطهوة على أغصان المرخ بنكهة تقليدية لا تُنسى.<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo_Ehx0BHwc40HXc-KVbNF62gCoz5t_3Z9zMdG9kNbPw&s=10" alt="الاتصال ضعيف"class="t"></p>
+                    <p>قطع لحم طرية مطهوة على أغصان المرخ بنكهة تقليدية لا تُنسى.</p>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo_Ehx0BHwc40HXc-KVbNF62gCoz5t_3Z9zMdG9kNbPw&s=10" alt="طبق حنيذ لحم" class="t">
+                    
+                    <div class="dish-pricing">
+                        <div class="price-label">السعر: 18,000 د.ع</div>
+                        <div class="quantity-box">
+                            <button type="button" class="qty-btn" onclick="updateDishQty(this, -1)" aria-label="إنقاص عدد حنيذ لحم">-</button>
+                            <span class="qty-count">0</span>
+                            <button type="button" class="qty-btn" onclick="updateDishQty(this, 1)" aria-label="زيادة عدد حنيذ لحم">+</button>
+                        </div>
+                        <div class="dish-subtotal">المجموع: <span>0</span> د.ع</div>
+                    </div>
                 </div>
+
+            </div>
+
+            <!-- شريط المجموع الكلي للطلب -->
+            <div class="order-summary">
+                إجمالي الطلب الكلي: <span id="total-order-price">0</span> د.ع
             </div>
         </section>
     </main>
 
     <footer class="sa">
         <p>جميع الحقوق محفوظة لمطعم مندي الخيمة &copy; 2026</p>
-
-
     </footer>
+
     <script>
-    const text = "أهلاً بكم في مطعم مندي الخيمة";
-    const titleElement = document.getElementById("hhh");
-    let index = 0;
+        // تأثير الكتابة التلقائية للعنوان الرئيسي
+        const text = "أهلاً بكم في مطعم مندي الخيمة";
+        const titleElement = document.getElementById("hhh");
+        let index = 0;
 
-    function typeWriter() {
-        if (index < text.length) {
-            titleElement.textContent += text.charAt(index);
-            index++;
-            setTimeout(typeWriter, 70); 
+        function typeWriter() {
+            if (index < text.length) {
+                titleElement.textContent += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 70); 
+            }
         }
-    }
+        typeWriter();
 
-    typeWriter();
-</script>
+        // دالة حساب السعر والعدد لكل طبق والمجموع الكلي
+        function updateDishQty(button, change) {
+            const card = button.closest('.dish-card');
+            const price = parseInt(card.getAttribute('data-price'));
+            const qtyElement = card.querySelector('.qty-count');
+            const subtotalElement = card.querySelector('.dish-subtotal span');
+
+            let currentQty = parseInt(qtyElement.textContent) + change;
+            if (currentQty < 0) currentQty = 0;qtyElement.textContent = currentQty;
+            subtotalElement.textContent = (currentQty * price).toLocaleString();
+
+            calculateGrandTotal();
+        }
+
+        function calculateGrandTotal() {
+            let total = 0;
+            document.querySelectorAll('.dish-card').forEach(card => {
+                const price = parseInt(card.getAttribute('data-price'));
+                const qty = parseInt(card.querySelector('.qty-count').textContent);
+                total += price * qty;
+            });
+            document.getElementById('total-order-price').textContent = total.toLocaleString();
+        }
+    </script>
 
 </body>
 </html>

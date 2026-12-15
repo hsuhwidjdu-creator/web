@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مطعم مندي الخيمة | تواصل معنا</title>
     <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
 
@@ -24,25 +25,45 @@
             <h1>تواصل معنا</h1>
             <p>يسعدنا استقبال طلباتكم وحجوزاتكم يومياً من الساعة 12 ظهراً وحتى 12 ليلاً.</p>
             <ul class="f">
-                <li>  <strong>العنوان: </strong> الحلة_قضاء الكفل_حي العسكري_قرب المسجد</li>
-                <li><strong>رقم الهاتف للتوصيل: 07870791122</strong> </li>
-                
+                <li><strong>العنوان:</strong> الحلة - قضاء الكفل - حي العسكري - قرب المسجد</li>
+                <li><strong>رقم الهاتف للتوصيل:</strong> 07870791122</li>
             </ul>
         </section>
 
         <section class="contact-form">
-            <h2>أرسل لنا رسالة أو احجز طاولتك</h2>
+            <h2>أرسل لنا رسالة أو اطلب وجبتك الآن</h2>
             <form id="contactForm">
                 <label for="name">الاسم الكامل:</label>
                 <input type="text" id="name" name="name" required>
 
                 <label for="phone">رقم هاتفك:</label>
-                <input type="tel" id="phone" name="phone" dir="rtl"  required>
-        
-                <label for="message">تفاصيل الطلب أو الرسالة:</label>
-                <textarea id="message" name="message" rows="5"  required ></textarea>
+                <input type="tel" id="phone" name="phone" dir="rtl" required>
 
-                <button type="submit">إرسال</button>
+                <!-- قسم تحديد الطبق والسعر والعدد -->
+                <div class="order-box">
+                    <label for="dishSelect"><strong>اختر الطبق المطلوب (اختياري للحجز العام):</strong></label>
+                    <div class="order-row">
+                        <select id="dishSelect" name="dish" onchange="calculateFormTotal()">
+                            <option value="0" data-name="بدون طلب طعام (حجز طاولة فقط)">-- اختر الطبق --</option>
+                            <option value="15000" data-name="مندي لحم">مندي لحم (15,000 د.ع)</option>
+                            <option value="10000" data-name="مندي دجاج">مندي دجاج (10,000 د.ع)</option>
+                            <option value="18000" data-name="حنيذ لحم">حنيذ لحم (18,000 د.ع)</option>
+                        </select><div class="qty-wrapper">
+                            <span>العدد:</span>
+                            <button type="button" onclick="changeFormQty(-1)" aria-label="إنقاص العدد">-</button>
+                            <span id="formQty">1</span>
+                            <button type="button" onclick="changeFormQty(1)" aria-label="زيادة العدد">+</button>
+                        </div>
+                    </div>
+                    <div class="live-total">
+                        المجموع التقديري للطلب: <span id="formTotalPrice">0</span> د.ع
+                    </div>
+                </div>
+        
+                <label for="message">تفاصيل إضافية أو عنوان التوصيل:</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <button type="submit">إرسال الطلب عبر واتساب</button>
             </form>
         </section>
     </main>
@@ -50,37 +71,67 @@
     <footer>
         <p>جميع الحقوق محفوظة لمطعم مندي الخيمة &copy; 2026</p>
     </footer>
+
     <script>
- 
-  const form = document.querySelector('form');
+        let currentQty = 1;
 
-  form.addEventListener('submit', function(event) {
-    event.preventDefault();  
+        function changeFormQty(delta) {
+            currentQty += delta;
+            if (currentQty < 1) currentQty = 1;
+            document.getElementById('formQty').textContent = currentQty;
+            calculateFormTotal();
+        }
 
+        function calculateFormTotal() {
+            const select = document.getElementById('dishSelect');
+            const unitPrice = parseInt(select.value);
+            const total = unitPrice * currentQty;
+            document.getElementById('formTotalPrice').textContent = total.toLocaleString();
+        }
 
-    const inputs = form.querySelectorAll('input, textarea');
-    const name = inputs[0].value;    
-    const email = inputs[1].value;
-    const details = inputs[2].value; 
+        const form = document.getElementById('contactForm');
 
-    
-    if (name === "" || details === "") {
-      alert("يرجى كتابة الاسم وتفاصيل الطلب أولاً!");
-      return;
-    }
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();  
 
-    
-    alert("شكراً لك يا " + name + "! تم استلام طلبك بنجاح، سيتم تحويلك للواتساب لتأكيد الحجز.");
+            const name = document.getElementById('name').value.trim();
+            const customerPhone = document.getElementById('phone').value.trim();
+            const details = document.getElementById('message').value.trim();
+            
+            const select = document.getElementById('dishSelect');
+            const selectedOption = select.options[select.selectedIndex];
+            const dishName = selectedOption.getAttribute('data-name');
+            const unitPrice = parseInt(select.value);
+            const totalPrice = (unitPrice * currentQty).toLocaleString();
 
-    // تجهيز رسالة واتساب جاهزة وإرسالها لرقم المطعم
-    const phone = "9647778682584";
-    const text = "مرحباً مطعم مندي الخيمة، أنا " + name + "%0Aتفاصيل طلبي: " + details;
-    window.open("https://wa.me/" + phone + "?text=" + text, "_blank");
+            if (name === "" || details === "") {
+                alert("يرجى كتابة الاسم وتفاصيل الطلب أولاً!");
+                return;
+            }
 
-    
-    form.reset();
-  });
-</script>
+            alert("شكراً لك يا " + name + "! تم تجهيز طلبك بنجاح، سيتم تحويلك للواتساب لتأكيد الطلب.");
+
+            // تجهيز رسالة واتساب متكاملة تتضمن الطبق والعدد والسعر
+            const restaurantPhone = "9647778682584";
+            let text = "مرحباً مطعم مندي الخيمة، أنا " + name + "%0A";
+            text += "رقم هاتفي: " + customerPhone + "%0A";
+            
+            if (unitPrice > 0) {
+                text += "الطلب: " + dishName + "%0A";
+                text += "العدد: " + currentQty + "%0A";
+                text += "المجموع الكلي: " + totalPrice + " د.ع%0A";
+            }
+            
+            text += "التفاصيل والعنوان: " + details;
+
+            window.open("https://wa.me/" + restaurantPhone + "?text=" + text, "_blank");
+
+            form.reset();
+            currentQty = 1;
+            document.getElementById('formQty').textContent = 1;
+            document.getElementById('formTotalPrice').textContent = "0";
+        });
+    </script>
 
 </body>
 </html>
